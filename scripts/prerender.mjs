@@ -33,7 +33,7 @@ function structuredData(route, url) {
       publisher,
     };
   }
-  if (route.path === '/about' || route.path === '/privacy') return null;
+  if (['/about', '/privacy', '/terms', '/contact'].includes(route.path)) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -88,7 +88,7 @@ async function writePage(file, route, indexable = true) {
 for (const route of ROUTES) await writePage(route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`, route);
 await writePage('404.html', NOT_FOUND, false);
 
-const urls = ROUTES.map(({ path }) => `  <url><loc>${site}${path}</loc><lastmod>${isoToday}</lastmod></url>`).join('\n');
+const urls = ROUTES.map(({ path, updated }) => `  <url><loc>${site}${path}</loc><lastmod>${updated}</lastmod></url>`).join('\n');
 await writeFile(
   resolve(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

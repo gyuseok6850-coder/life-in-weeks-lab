@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react';
 import { toggleTheme } from '../lib/theme';
 
+const FOOTER = [
+  { href: '/about', label: 'About' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/contact', label: 'Contact' },
+];
+
 const NAV = [
   { href: '/', label: 'Life in weeks' },
   { href: '/time-with-parents', label: 'Time with parents' },
@@ -80,13 +87,12 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
       </main>
       <footer className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 border-t border-line py-8 text-base text-muted">
         <p className="max-w-[52ch]">Everything you enter is worked out in your browser. An estimate to think with, not a prediction.</p>
-        <nav aria-label="Footer" className="flex gap-6 font-display text-[0.9375rem]">
-          <a className="link py-2" href="/about">
-            About
-          </a>
-          <a className="link py-2" href="/privacy">
-            Privacy
-          </a>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 font-display text-[0.9375rem]">
+          {FOOTER.map(({ href, label }) => (
+            <a key={href} className="link py-2" href={href}>
+              {label}
+            </a>
+          ))}
         </nav>
       </footer>
     </div>

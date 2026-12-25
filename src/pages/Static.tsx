@@ -114,6 +114,128 @@ export function Privacy() {
   );
 }
 
+export function Terms() {
+  return (
+    <>
+      <PageTitle title="Terms of use">
+        WeekMark is free to use. Its numbers are estimates to help you think and plan, not advice or predictions.
+      </PageTitle>
+      <div className="prose">
+        <p className="text-muted">Last updated: December 2026</p>
+        <p>By using WeekMark, you agree to these terms. If you don’t agree with them, please don’t use the site.</p>
+
+        <h2>What WeekMark is</h2>
+        <p>
+          WeekMark is a free website that draws your life in weeks and estimates things like free time and visits left. There’s
+          nothing to buy and no account to create. The calculators run in your browser, and the{' '}
+          <a href="/privacy">privacy page</a> explains what that means for your data.
+        </p>
+
+        <h2>Estimates, not advice</h2>
+        <p>
+          Everything here is for general information and personal planning. Results depend on what you enter and on simple
+          assumptions, such as the lifespan you choose. They don’t predict how long you or anyone else will live.
+        </p>
+        <p>
+          Nothing on WeekMark is tax, legal, financial, medical or engineering advice, and it doesn’t replace a qualified
+          professional who knows your situation.
+        </p>
+        <p>
+          Before you make a decision that relies on a figure, such as life expectancy or a retirement age, check it against an
+          official source like your national statistics office or pension agency.
+        </p>
+
+        <h2>Using the site fairly</h2>
+        <p>
+          Use WeekMark for any lawful purpose. Please don’t try to disrupt it, overload it with automated requests, or present
+          its results as official figures or professional advice.
+        </p>
+
+        <h2>Content and ownership</h2>
+        <p>
+          The WeekMark name, design, text and code belong to WeekMark or are used with permission. The posters and share links
+          you make are yours to post, print and share, and we’d appreciate it if you left the WeekMark name on the poster.
+        </p>
+        <p>
+          You’re welcome to quote short passages with a link back, and nothing here limits fair use or similar rights under
+          your local law. Please ask before republishing whole pages or copying the site. Other names and works mentioned here
+          belong to their owners.
+        </p>
+
+        <h2>No warranty</h2>
+        <p>
+          WeekMark is provided “as is” and “as available.” We test the calculations and fix mistakes when we find them, but we
+          can’t promise that the site will always be available, free of errors or right for your purpose.
+        </p>
+
+        <h2>Limits on liability</h2>
+        <p>
+          As far as the law allows, WeekMark isn’t liable for any loss or damage that comes from using the site, being unable
+          to use it, or relying on its results. Some places don’t allow limits like these, so parts of this section may not
+          apply to you. Nothing in these terms takes away rights that the law says can’t be waived.
+        </p>
+
+        <h2>Links to other sites</h2>
+        <p>Some pages link to websites we don’t run. We aren’t responsible for their content or how they handle your data.</p>
+
+        <h2>Changes and questions</h2>
+        <p>
+          We may update the site or these terms, and the date at the top will change when we do. If something here is unclear,
+          use the <a href="/contact">contact page</a>.
+        </p>
+      </div>
+    </>
+  );
+}
+
+export function Contact() {
+  return (
+    <>
+      <PageTitle title="Contact">Found a wrong number, a bug, or something missing? Email is the best way to reach us.</PageTitle>
+      <div className="prose">
+        <p className="text-xl">
+          <Email />
+        </p>
+        <p>WeekMark is a small independent site, so a reply may take a few business days.</p>
+
+        <h2>What to include</h2>
+        <ul>
+          <li>
+            <strong>Bug reports:</strong> the page, your device and browser, what you did, and what happened instead of what you
+            expected. A screenshot helps.
+          </li>
+          <li>
+            <strong>Calculation corrections:</strong> the settings you used, the result you saw, and the result you expected. If
+            you have a source, add the link. Made-up dates are fine as long as they show the problem.
+          </li>
+          <li>
+            <strong>Feature requests:</strong> what you’re trying to work out, and what gets in the way today.
+          </li>
+          <li>
+            <strong>Privacy questions:</strong> what you’d like to know, or the part of the <a href="/privacy">privacy page</a>{' '}
+            that’s unclear.
+          </li>
+        </ul>
+
+        <h2>What to leave out</h2>
+        <p>
+          Please don’t send sensitive personal data. That includes ID or passport numbers, bank or card numbers, passwords,
+          medical records and private files. We never need any of it to help you. Before you attach a screenshot, crop out
+          anything you’d rather keep to yourself.
+        </p>
+        <p>We use your email address and message to answer you, not for marketing.</p>
+
+        <h2>Before you write</h2>
+        <p>
+          WeekMark can’t tell you how long you’ll live or give personal medical, legal or financial advice. The{' '}
+          <a href="/about">about page</a> covers how far to trust the numbers, and the <a href="/terms">terms of use</a> cover
+          the rest.
+        </p>
+      </div>
+    </>
+  );
+}
+
 export function NotFound() {
   return (
     <>

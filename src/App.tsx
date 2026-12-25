@@ -6,7 +6,7 @@ import { Guide } from './pages/Guide';
 import { Home } from './pages/Home';
 import { RemainingSummers } from './pages/RemainingSummers';
 import { SleepWorkBreakdown } from './pages/SleepWorkBreakdown';
-import { About, NotFound, Privacy } from './pages/Static';
+import { About, Contact, NotFound, Privacy, Terms } from './pages/Static';
 import { TimeWithParents } from './pages/TimeWithParents';
 import type { ROUTES } from './routes';
 
@@ -18,6 +18,8 @@ const PAGES: Record<(typeof ROUTES)[number]['path'], ComponentType> = {
   '/guides/how-to-read-your-life-in-weeks': Guide,
   '/about': About,
   '/privacy': Privacy,
+  '/terms': Terms,
+  '/contact': Contact,
 };
 
 export function App({ path, today }: { path: string; today: CalendarDate }) {
