@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/literata/wght.css';
+
+/* Canvas drawings use the same values from src/lib/palette.ts. */
+:root {
+  color-scheme: light;
+  --paper: #f7f5f0;
+  --sheet: #efebe2;
+  --ink: #1c1917;
+  --muted: #6b645c;
+  --line: #d8d2c5;
+  --faint: #c9c2b4;
+  --sage: #6f8566;
+  --ochre: #c2943f;
+  --clay: #b0583a;
+  --clay-text: #a34e31;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1c1917;
+  --sheet: #262220;
+  --ink: #efeae0;
+  --muted: #a8a095;
+  --line: #3b3632;
+  --faint: #57514a;
+  --sage: #9bb08f;
+  --ochre: #d6ae63;
+  --clay: #d98866;
+  --clay-text: #e09a7c;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-faint: var(--faint);
+  --color-sage: var(--sage);
+  --color-ochre: var(--ochre);
+  --color-clay: var(--clay);
+  --color-clay-text: var(--clay-text);
+  /* Tiles keep one set of colors in both themes. */
+  --color-tile-clay: #a34e31;
+  --color-tile-sage: #586c50;
+  --color-tile-ochre: #d3a550;
+  --color-tile-light: #f7f5f0;
+  --color-tile-dark: #1c1917;
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Literata Variable', Georgia, serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  button,
+  select,
+  summary,
+  label {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--ochre);
+    color: #1c1917;
+  }
+}
+
+@layer components {
+  .headline {
+    font-stretch: 84%;
+    letter-spacing: -0.025em;
+    word-spacing: 0.06em;
+    line-height: 0.95;
+  }
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+
+  /* Inputs sit inside sentences, so they look like underlined words. */
+  .word-input {
+    appearance: none;
+    height: 2.75rem;
+    max-width: 100%;
+    padding: 0 0.15em;
+    --underline: linear-gradient(var(--clay), var(--clay)) 0 calc(100% - 0.45rem) / 100% 2px no-repeat;
+    background: var(--underline);
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .word-input:hover {
+    background-color: var(--sheet);
+  }
+  .word-input option {
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 400;
+  }
+  select.word-input {
+    field-sizing: content;
+    padding-right: 1.05em;
+    background:
+      linear-gradient(45deg, transparent 50%, var(--clay) 50%) right 0.42em center / 0.33em 0.33em no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--clay) 50%) right 0.1em center / 0.33em 0.33em no-repeat,
+      var(--underline);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .btn:hover {
+    background: var(--sheet);
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-solid:hover {
+    background: var(--clay-text);
+    border-color: var(--clay-text);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* The height comes from CSS alone, so the page never jumps when the canvas draws. */
+  .grid-frame {
+    container-type: inline-size;
+  }
+  .grid-canvas {
+    display: block;
+    width: 100%;
+    height: calc((100cqw - 24px) / 52 * var(--years));
+  }
+  @container (min-width: 600px) {
+    .grid-canvas {
+      height: calc(40px + 100cqw / var(--years) * 52);
+    }
+  }
+
+  .prose {
+    max-width: 66ch;
+  }
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+  .prose h2 {
+    margin-top: 2em;
+    font-size: 1.625rem;
+    font-stretch: 88%;
+    letter-spacing: -0.01em;
+    word-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.2em;
+  }
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+  .prose a,
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--clay);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .prose a:hover,
+  .link:hover {
+    color: var(--clay-text);
+  }
+
+}
