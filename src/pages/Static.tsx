@@ -95,12 +95,46 @@ export function Privacy() {
           .
         </p>
 
-        <h2>Advertising</h2>
+        <h2>Advertising and cookies</h2>
         <p>
-          WeekMark doesn’t show ads today. If that changes, we’ll update this page first to name the ad provider, explain any
-          cookies it uses and tell you how to opt out, and we’ll ask for consent where the law requires it. What you enter
-          into the calculators won’t be shared with advertisers.
+          WeekMark may show ads from Google AdSense to help keep the site free. There are no ads, and no advertising cookies,
+          until they’re switched on. When they are:
         </p>
+        <ul>
+          <li>
+            Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this site or other
+            websites.
+          </li>
+          <li>
+            Google’s advertising cookies let it and its partners serve ads to you based on your visits to this site and other
+            sites on the internet.
+          </li>
+          <li>
+            Google and its partners may also collect or receive technical data, such as your IP address and browser details, to
+            deliver ads, measure them and prevent fraud.
+          </li>
+        </ul>
+        <p>
+          You can turn off personalized ads in{' '}
+          <a href="https://adssettings.google.com" rel="noopener">
+            Google Ads Settings
+          </a>
+          , and opt out of some other vendors’ personalized ads at{' '}
+          <a href="https://www.aboutads.info/choices" rel="noopener">
+            aboutads.info
+          </a>
+          . You can also block or delete cookies in your browser settings. You may still see ads, but they won’t be based on
+          your interests.
+        </p>
+        <p>
+          In places where the law requires it, such as the European Economic Area, the UK and Switzerland, we’ll ask for your
+          consent before advertising cookies are used. Google explains more in{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
+            how it uses information from sites that use its services
+          </a>
+          .
+        </p>
+        <p>We don’t give advertisers what you enter into the calculators.</p>
 
         <h2>Children</h2>
         <p>WeekMark isn’t aimed at children under 13, and we don’t knowingly collect information from them.</p>

@@ -33,3 +33,7 @@ npm run preview    # serve dist/
 3. `https://life-in-weeks-lab.vercel.app`
 
 Turn on Web Analytics in the Vercel project to collect page views. Query strings are removed before anything is sent.
+
+## Before turning on AdSense
+
+Ad scripts read the full page address, and shared links carry entries in the query string. The privacy page says advertisers don't get those entries, so remove the query string from the address before any ad script loads. Set up a consent message for visitors in the EEA, UK and Switzerland first as well.
