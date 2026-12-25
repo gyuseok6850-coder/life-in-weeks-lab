@@ -44,6 +44,41 @@ export const ROUTES = [
     updated: '2026-12-25',
   },
   {
+    path: '/guides/life-in-weeks-at-30',
+    title: 'Turning 30 in Weeks: What’s Left at 25, 30, 35 and 40 | WeekMark',
+    description:
+      'At 30 you’ve lived 1,560 weeks. Compare the weeks, weekends, summers and healthy decades ahead at 25, 30, 35 and 40, with questions to think over.',
+    updated: '2026-12-25',
+  },
+  {
+    path: '/guides/how-many-weekends-are-left',
+    title: 'How Many Weekends Do You Have Left? A Counter | WeekMark',
+    description:
+      'Count the weekends between your age now and the age you hope to stay active until, then take out the rainy and busy ones. With a summary to share.',
+    updated: '2026-12-25',
+  },
+  {
+    path: '/guides/calculating-free-time-after-work',
+    title: 'How to Calculate Your Real Free Time After Work | WeekMark',
+    description:
+      'Subtract sleep, work, commuting, chores and screens from 168 hours. A worked comparison of a 9-to-5, shift work and remote work.',
+    updated: '2026-12-25',
+  },
+  {
+    path: '/guides/time-with-aging-parents-math',
+    title: 'Time With Aging Parents: The Tail End Math | WeekMark',
+    description:
+      'Days a year times years left: how the “tail end” idea works, with examples for families living nearby, in another city and in another country.',
+    updated: '2026-12-25',
+  },
+  {
+    path: '/guides/memento-mori-grid-explained',
+    title: 'Memento Mori Grids Explained, and How to Print One | WeekMark',
+    description:
+      'Where the 4,000-week life grid comes from, from Seneca to modern life calendars, how to keep one without anxiety, and how to print the poster.',
+    updated: '2026-12-25',
+  },
+  {
     path: '/about',
     title: 'About WeekMark',
     description: 'What WeekMark is, how it counts your weeks, and how to get in touch.',

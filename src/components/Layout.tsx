@@ -13,7 +13,7 @@ const NAV = [
   { href: '/time-with-parents', label: 'Time with parents' },
   { href: '/remaining-summers', label: 'Summers left' },
   { href: '/sleep-work-breakdown', label: 'Free time' },
-  { href: '/guides/how-to-read-your-life-in-weeks', label: 'Guide' },
+  { href: '/#guides', label: 'Guides' },
 ];
 
 function Mark() {
@@ -37,8 +37,10 @@ function NavLinks({ path, className }: { path: string; className: string }) {
     <a
       key={href}
       href={href}
-      aria-current={href === path ? 'page' : undefined}
-      className={`${className} decoration-clay decoration-2 underline-offset-[0.4em] hover:underline aria-[current=page]:underline`}
+      aria-current={href === path ? 'page' : label === 'Guides' && path.startsWith('/guides/') ? 'true' : undefined}
+      // On the home page the guides link only scrolls, so the phone menu has to close itself.
+      onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
+      className={`${className} decoration-clay decoration-2 underline-offset-[0.4em] hover:underline aria-[current]:underline`}
     >
       {label}
     </a>
@@ -108,9 +110,9 @@ export function PageTitle({ title, children }: { title: string; children: ReactN
   );
 }
 
-export function Section({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
+export function Section({ id, title, intro, children }: { id?: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section className="mt-24 sm:mt-32">
+    <section id={id} className="mt-24 sm:mt-32">
       <h2 className="headline max-w-3xl text-4xl sm:text-5xl">{title}</h2>
       {intro && <p className="mt-4 max-w-[60ch] text-muted">{intro}</p>}
       <div className="mt-8 sm:mt-10">{children}</div>

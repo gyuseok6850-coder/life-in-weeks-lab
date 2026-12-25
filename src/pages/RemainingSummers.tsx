@@ -117,7 +117,8 @@ export function RemainingSummers() {
         </p>
         <p>
           If the next thing you wonder is how much of that time is free, the{' '}
-          <a href="/sleep-work-breakdown">sleep and work breakdown</a> takes out the hours that are already spoken for.
+          <a href="/sleep-work-breakdown">sleep and work breakdown</a> takes out the hours that are already spoken for. For a count that allows for rain and errands, use the{' '}
+          <a href="/guides/how-many-weekends-are-left">weekend counter</a>.
         </p>
       </section>
     </>

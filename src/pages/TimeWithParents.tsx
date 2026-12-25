@@ -41,6 +41,10 @@ export function TimeWithParents() {
           It also means small changes count for a lot. Going from ten days a year to twenty-two more than doubles what’s
           left. You can’t do much about the years, but you have a say in the visits.
         </p>
+        <p>
+          The <a href="/guides/time-with-aging-parents-math">guide to the math</a> compares three families, one living nearby, one
+          in another city and one abroad.
+        </p>
         <h2>Things that don’t need a flight</h2>
         <ul>
           <li>Put the next visit on the calendar before the current one ends.</li>

@@ -1,5 +1,6 @@
 import { FreeTimeChart } from '../components/FreeTimeChart';
 import { LayerToggles, Milestones } from '../components/GridControls';
+import { GuideList } from '../components/GuideParts';
 import { Section } from '../components/Layout';
 import { LifeGrid } from '../components/LifeGrid';
 import { LifeSentence } from '../components/LifeSentence';
@@ -62,6 +63,10 @@ export function Home() {
       <section className="mt-24 sm:mt-32">
         <PosterMaker />
       </section>
+
+      <Section id="guides" title="Guides" intro="Short reads for after you’ve seen the grid.">
+        <GuideList />
+      </Section>
 
       <section className="prose mt-24 sm:mt-32">
         <h2>How the weeks are counted</h2>

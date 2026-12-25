@@ -20,6 +20,8 @@ npm run preview    # serve dist/
 - `src/lib/dates.ts`, `life.ts`, `people.ts`: calendar, week, free time and visit math. Pure functions with tests beside them.
 - `src/lib/share.ts`: share link format. Links hold birth month and year only, and never any typed text.
 - `src/lib/grid.ts`, `poster.ts`: canvas drawing, shared by the page and the 1080 x 1350 poster.
+- `src/guides.ts`: the list of guides and their questions. FAQ structured data comes from the same text the page shows.
+- `src/lib/guideMath.ts`: the calculations behind the guide tables and the weekend counter, with tests.
 - `src/routes.ts`: page titles and descriptions. The prerender step and the sitemap both read this list.
 - `scripts/prerender.mjs`: writes one HTML file per route, plus `404.html`, `sitemap.xml` and `robots.txt`.
 - `scripts/og-image.html`: source of `public/og.png`.

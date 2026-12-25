@@ -83,7 +83,8 @@ export function SleepWorkBreakdown() {
         </p>
         <p>
           Next, see the same weeks <a href="/">laid out on one grid</a>, or work out how many of them you’ll share{' '}
-          <a href="/time-with-parents">with your parents</a>.
+          <a href="/time-with-parents">with your parents</a>. To do the math for a single week, and compare office, shift and
+          remote work, read <a href="/guides/calculating-free-time-after-work">how to calculate your free time after work</a>.
         </p>
       </section>
     </>

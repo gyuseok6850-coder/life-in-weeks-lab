@@ -10,7 +10,7 @@ const dist = resolve(root, 'dist');
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = (process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : 'https://life-in-weeks-lab.vercel.app')).replace(/\/+$/, '');
 
-const { render, ROUTES, NOT_FOUND } = await import(pathToFileURL(resolve(root, '.ssr/entry-server.js')).href);
+const { render, ROUTES, NOT_FOUND, GUIDES, FAQS } = await import(pathToFileURL(resolve(root, '.ssr/entry-server.js')).href);
 const template = await readFile(resolve(dist, 'index.html'), 'utf8');
 
 const now = new Date();
@@ -25,9 +25,10 @@ function structuredData(route, url) {
     return {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: 'How to read your life in weeks',
+      headline: GUIDES.find(({ path }) => path === route.path).title,
       description: route.description,
       image: `${site}/og.png`,
+      dateModified: route.updated,
       mainEntityOfPage: url,
       author: publisher,
       publisher,
@@ -47,12 +48,26 @@ function structuredData(route, url) {
   };
 }
 
+function faqData(route) {
+  const faqs = FAQS[route.path];
+  return faqs && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}
+
+const jsonLd = (data) => data && `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
 function head(route, indexable) {
   const title = escape(route.title);
   const description = escape(route.description);
   if (!indexable) return `<title>${title}</title>\n    <meta name="robots" content="noindex" />`;
   const url = route.path === '/' ? `${site}/` : `${site}${route.path}`;
-  const data = structuredData(route, url);
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -67,7 +82,8 @@ function head(route, indexable) {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="A grid of dots, one for each week of an 80 year life, with the weeks already lived filled in." />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    data && `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+    jsonLd(structuredData(route, url)),
+    jsonLd(faqData(route)),
   ]
     .filter(Boolean)
     .join('\n    ');
